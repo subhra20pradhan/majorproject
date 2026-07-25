@@ -1,3 +1,8 @@
+const path = require("path");
+require("dotenv").config({
+    path: path.join(__dirname, "../.env"),
+});
+
 const mongoose = require("mongoose");
 const initData = require("./data.js");
 const Listing = require("../models/listing.js");
@@ -7,6 +12,7 @@ const User = require("../models/user.js");
 const MONGO_URL = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/wonderlust";
 
 async function main() {
+    console.log("MONGO_URL:", MONGO_URL);
     await mongoose.connect(MONGO_URL);
 }
 
@@ -30,10 +36,12 @@ const reviewComments = [
     "Exceeded our expectations in every way."
 ];
 
+
+
 const initDB = async () => {
     await Listing.deleteMany({});
     await Review.deleteMany({});
-    
+
     // Create a default user
     let user = await User.findOne({ username: "wanderer" });
     if (!user) {
@@ -63,7 +71,7 @@ const initDB = async () => {
             let randomComment = reviewComments[Math.floor(Math.random() * reviewComments.length)];
             let randomRating = Math.floor(Math.random() * 3) + 3; // 3 to 5 stars
             let randomUser = users[Math.floor(Math.random() * users.length)];
-            
+
             let newReview = new Review({
                 comment: randomComment,
                 rating: randomRating,
@@ -75,7 +83,7 @@ const initDB = async () => {
 
         await newListing.save();
     }
-    
+
     console.log("data was initialized with reviews");
     mongoose.connection.close();
 };
