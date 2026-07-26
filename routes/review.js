@@ -13,13 +13,12 @@ router.post("/", validateReview, isLoggedIn, wrapAsync(async (req, res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
     newReview.author = req.user._id;
-    // newReview.listing = listing._id;
-    listing.reviews.push(newReview);
 
     await newReview.save();
+    listing.reviews.push(newReview._id);
     await listing.save();
+
     req.flash("success", "New Review Created");
-    console.log("new review saved");
     res.redirect(`/listings/${listing._id}`);
 }));
 

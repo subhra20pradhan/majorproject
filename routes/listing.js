@@ -4,6 +4,21 @@ const wrapAsync = require("../utils/wrapasync.js");
 const Listing = require("../models/listing.js");
 const { isLoggedIn, isowner, validateListing } = require("../middleware.js");
 
+const defaultImageUrl = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80";
+
+const normalizeImage = (image) => {
+    if (!image) return { url: defaultImageUrl };
+    if (typeof image === "string") return { url: image || defaultImageUrl };
+    if (typeof image === "object" && image.url) return { ...image };
+    return { url: defaultImageUrl };
+};
+
+const normalizeListing = (listing) => {
+    if (!listing) return null;
+    const plainListing = listing.toObject ? listing.toObject() : listing;
+    return { ...plainListing, image: normalizeImage(plainListing.image) };
+};
+
 //Index Route
 router.get("/", wrapAsync
     (async (req, res) => {
@@ -12,7 +27,8 @@ router.get("/", wrapAsync
             filter.category = req.query.category;
         }
         const allListings = await Listing.find(filter);
-        res.render("listings/index.ejs", { allListings });
+        const normalizedListings = allListings.map((listing) => normalizeListing(listing));
+        res.render("listings/index.ejs", { allListings: normalizedListings });
     }));
 
 //New Route
@@ -31,14 +47,16 @@ router.get("/:id", wrapAsync(async (req, res) => {
         req.flash("error", "Listing not found");
         return res.redirect("/listings");
     }
-    console.log(listing);
-    res.render("listings/show.ejs", { listing });
+    const normalizedListing = normalizeListing(listing);
+    res.render("listings/show.ejs", { listing: normalizedListing });
 }));
 
 //Create Route
 router.post("/", isLoggedIn, validateListing,
     wrapAsync(async (req, res) => {
-        const newListing = new Listing(req.body.listing);
+        const listingData = { ...req.body.listing };
+        listingData.image = normalizeImage(listingData.image);
+        const newListing = new Listing(listingData);
         newListing.owner = req.user._id; // Associate the listing with the logged-in user
         await newListing.save();
         req.flash("success", "new Listing Created");
