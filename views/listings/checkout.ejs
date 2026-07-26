@@ -1,0 +1,50 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div class="row mt-3">
+  <div class="col-8 mx-auto">
+    <h3>Complete Your Booking</h3>
+    <hr />
+    
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Booking Details</h5>
+        <p class="card-text"><strong>Listing:</strong> <%= listing.title %></p>
+        <p class="card-text"><strong>Location:</strong> <%= listing.location %>, <%= listing.country %></p>
+        <p class="card-text text-success fw-bold">
+          Total Amount: &#8377; <%= (listing.price * 1.18).toLocaleString("en-IN") %> (incl. 18% GST)
+        </p>
+      </div>
+    </div>
+
+    <h4 class="mb-3">Payment Information</h4>
+    <form action="/listings/<%= listing._id %>/checkout" method="POST" novalidate class="needs-validation">
+      <div class="mb-3">
+        <label for="name" class="form-label">Name on Card</label>
+        <input type="text" class="form-control" id="name" name="payment[name]" placeholder="John Doe" required />
+        <div class="invalid-feedback">Please provide the name on the card.</div>
+      </div>
+      
+      <div class="mb-3">
+        <label for="card" class="form-label">Credit Card Number</label>
+        <input type="text" class="form-control" id="card" name="payment[card]" placeholder="xxxx xxxx xxxx xxxx" required />
+        <div class="invalid-feedback">Please provide a valid card number.</div>
+      </div>
+      
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="expiry" class="form-label">Expiration Date</label>
+          <input type="text" class="form-control" id="expiry" name="payment[expiry]" placeholder="MM/YY" required />
+          <div class="invalid-feedback">Please provide an expiration date.</div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="cvv" class="form-label">CVV</label>
+          <input type="text" class="form-control" id="cvv" name="payment[cvv]" placeholder="123" required />
+          <div class="invalid-feedback">Please provide the security code.</div>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn btn-success btn-lg mt-3 w-100">Pay Now & Book</button>
+      <a href="/listings/<%= listing._id %>" class="btn btn-secondary btn-lg mt-2 w-100">Cancel</a>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<% layout("/layouts/boilerplate") -%>
+<div class="row mt-3">
+  <div class="col-6 offset-3">
+    <form action="/signup" method="POST" class="needs-validation" novalidate>
+      <h2>Sign Up on wonderlust</h2>
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input
+          name="username"
+          type="text"
+          class="form-control"
+          placeholder="Enter your username"
+          required
+        />
+        <div class="invalid-feedback">Please enter a username.</div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          name="email"
+          type="email"
+          class="form-control"
+          placeholder="Enter your email"
+          required
+        />
+        <div class="invalid-feedback">Please enter a valid email.</div>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input
+          name="password"
+          type="password"
+          class="form-control"
+          placeholder="Enter your password"
+          required
+        />
+        <div class="invalid-feedback">Please enter a password.</div>
+      </div>
+      <div class="mb-3">
+        <label for="role" class="form-label">Account Type</label>
+        <select name="role" id="role" class="form-select" required>
+          <option value="visitor" selected>Visitor (I want to book places)</option>
+          <option value="owner">Property Owner (I want to host places)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Sign Up</button>
+    </form>
+  </div>
+</div>
