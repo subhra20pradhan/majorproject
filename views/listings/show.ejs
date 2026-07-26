@@ -15,7 +15,8 @@
           </h3>
           <!-- ✅ Title aligned with image -->
           <img src="<%= getImageUrl(listing) %>" class="card-img-top show-img w-100" alt="listing image"
-            style="height: 22rem; object-fit: cover" />
+            style="height: 22rem; object-fit: cover"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80';" />
           <div class="card-body">
             <div class="card-text">
               <p>Owner: <%= listing.owner ? listing.owner.username : "Unknown Owner" %>
