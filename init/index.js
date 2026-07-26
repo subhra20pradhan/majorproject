@@ -18,6 +18,25 @@ async function main() {
 
 const categories = ["Trending", "Rooms", "Iconic Cities", "Mountains", "Castles", "Amazing Pools", "Camping", "Farms", "Arctic", "Domes", "Boats"];
 
+const defaultImageUrl = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80";
+
+const imageRules = [
+    { test: /(beach|coast|ocean|island|shore|pool|maldives|bali|phuket|greece|costa rica|cancun|miami|fiji)/i, url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" },
+    { test: /(mountain|ski|snow|aspen|banff|alps|montana|lake|cabin|retreat)/i, url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" },
+    { test: /(city|downtown|loft|apartment|tokyo|new york|boston|los angeles|urban)/i, url: "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80" },
+    { test: /(castle|villa|historic|brownstone|canal|tuscany|scotland|amsterdam|florence|royal)/i, url: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=800&q=80" },
+    { test: /(treehouse|forest|nature|eco|camp|camping|wild)/i, url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" },
+    { test: /(safari|serengeti|africa|wildlife)/i, url: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80" },
+    { test: /(desert|dubai|oasis)/i, url: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80" },
+    { test: /(farm|rural|cottage|thatched|cotswolds|garden)/i, url: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" }
+];
+
+function getRelevantImage(listing) {
+    const text = `${listing.title || ""} ${listing.description || ""}`.toLowerCase();
+    const matchedRule = imageRules.find((rule) => rule.test.test(text));
+    return matchedRule ? matchedRule.url : listing.image?.url || defaultImageUrl;
+}
+
 const reviewComments = [
     "Amazing place, highly recommended!",
     "Had a wonderful time. The host was very responsive.",
@@ -61,6 +80,10 @@ const initDB = async () => {
         // Create Listing
         let newListing = new Listing({
             ...obj,
+            image: {
+                ...obj.image,
+                url: getRelevantImage(obj)
+            },
             owner: user._id, // Assign to the first user
             category: categories[Math.floor(Math.random() * categories.length)]
         });
